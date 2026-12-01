@@ -45,3 +45,16 @@ contactForm.addEventListener("submit", (event) => {
     contactForm.reset();
 });
 
+const menuToggle = document.querySelector('.menu-toggle');
+const navMenu = document.querySelector('.nav-menu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+
+    const isOpen = navMenu.classList.contains('active');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Закрыть меню' : 'Открыть меню'
+    );
+});
